@@ -76,6 +76,7 @@ If you want the plain-language explanation first, start with [docs/walkthrough.m
 - [examples/test_client.py](/mnt/d/local-llm-agent-lab/examples/test_client.py): minimal OpenAI-client example pointed at local `vLLM`
 - [docs/walkthrough.md](/mnt/d/local-llm-agent-lab/docs/walkthrough.md): plain-language end-to-end explanation of the repo, WSL setup, and cluster path
 - [docs/cluster-notes.md](/mnt/d/local-llm-agent-lab/docs/cluster-notes.md): A100 and dual-H100 deployment notes
+- [docs/cluster-open-stack.md](/mnt/d/local-llm-agent-lab/docs/cluster-open-stack.md): recommended open harness + open model + SkyPilot cluster architecture
 - [docs/hermes-agent.md](/mnt/d/local-llm-agent-lab/docs/hermes-agent.md): optional Hermes Agent setup against the same endpoint
 - [docs/model-notes.md](/mnt/d/local-llm-agent-lab/docs/model-notes.md): practical model notes for this box
 
