@@ -23,6 +23,7 @@ This repo is scaffolded for your current environment: WSL2, Ubuntu 24.04, `uv`, 
    ```
 
 3. Create the Python environment and basic client deps:
+   This installs from [requirements.txt](/mnt/d/local-llm-agent-lab/requirements.txt).
 
    ```bash
    ./scripts/setup-python.sh
@@ -60,9 +61,10 @@ This repo is scaffolded for your current environment: WSL2, Ubuntu 24.04, `uv`, 
 ## Repo layout
 
 - [opencode.json](/mnt/d/local-llm-agent-lab/opencode.json): project-level OpenCode config for the local `vLLM` endpoint
+- [requirements.txt](/mnt/d/local-llm-agent-lab/requirements.txt): pinned Python dependencies for WSL and cluster rebuilds
 - [scripts/check-system.sh](/mnt/d/local-llm-agent-lab/scripts/check-system.sh): validates GPU and core tools
-- [scripts/setup-python.sh](/mnt/d/local-llm-agent-lab/scripts/setup-python.sh): creates `.venv` and installs lightweight client packages
-- [scripts/install-vllm.sh](/mnt/d/local-llm-agent-lab/scripts/install-vllm.sh): installs `vLLM`
+- [scripts/setup-python.sh](/mnt/d/local-llm-agent-lab/scripts/setup-python.sh): creates `.venv` and installs [requirements.txt](/mnt/d/local-llm-agent-lab/requirements.txt)
+- [scripts/install-vllm.sh](/mnt/d/local-llm-agent-lab/scripts/install-vllm.sh): compatibility wrapper that installs [requirements.txt](/mnt/d/local-llm-agent-lab/requirements.txt)
 - [scripts/start-vllm.sh](/mnt/d/local-llm-agent-lab/scripts/start-vllm.sh): starts the OpenAI-compatible server
 - [scripts/smoke-test.sh](/mnt/d/local-llm-agent-lab/scripts/smoke-test.sh): checks `/v1/models` and runs a sample chat request
 - [examples/test_client.py](/mnt/d/local-llm-agent-lab/examples/test_client.py): minimal OpenAI-client example pointed at local `vLLM`
@@ -85,3 +87,22 @@ That gives you one stable local endpoint while still letting you swap the underl
 - For first bring-up, smaller Qwen2.5 models are the safest path.
 - Agent harnesses are much more sensitive to tool-calling quality than plain chat apps.
 - If the default coder model is too slow or flaky, start with `Qwen/Qwen2.5-1.5B-Instruct`, confirm the full loop works, then move back up.
+
+## Cluster rebuild
+
+On a new machine or cluster node, the shortest rebuild path is:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+If `uv` is available, prefer:
+
+```bash
+uv venv .venv --python 3.12
+uv pip install --python .venv/bin/python -r requirements.txt
+```
+
+This recreates the Python side of the lab quickly. The remaining cluster-specific work is usually GPU driver compatibility, shared storage for model weights, and scheduler/container wiring.

@@ -9,7 +9,13 @@ if [[ ! -d .venv ]]; then
 fi
 
 uv pip install --python .venv/bin/python --upgrade pip setuptools wheel
-uv pip install --python .venv/bin/python openai python-dotenv
+
+if [[ ! -f requirements.txt ]]; then
+  echo "Missing requirements.txt in $ROOT" >&2
+  exit 1
+fi
+
+uv pip install --python .venv/bin/python -r requirements.txt
 
 echo
 echo "Python environment ready at $ROOT/.venv"

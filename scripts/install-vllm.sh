@@ -9,7 +9,12 @@ if [[ ! -x .venv/bin/python ]]; then
   exit 1
 fi
 
-uv pip install --python .venv/bin/python vllm
+if [[ ! -f requirements.txt ]]; then
+  echo "Missing requirements.txt in $ROOT" >&2
+  exit 1
+fi
+
+uv pip install --python .venv/bin/python -r requirements.txt
 
 echo
-echo "vLLM installed in $ROOT/.venv"
+echo "Requirements from $ROOT/requirements.txt installed in $ROOT/.venv"

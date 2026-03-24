@@ -1,0 +1,15 @@
+# Pinned top-level Python dependencies for this lab.
+# Use this file to recreate the environment in WSL or on a cluster node.
+#
+# Install with:
+#   uv pip install --python .venv/bin/python -r requirements.txt
+# or
+#   pip install -r requirements.txt
+#
+# Notes:
+# - vLLM brings in the heavy CUDA / Torch dependency graph.
+# - Cluster rebuilds still need compatible NVIDIA drivers and system libraries.
+
+vllm==0.18.0
+openai==2.24.0
+python-dotenv==1.2.2
