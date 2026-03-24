@@ -7,9 +7,11 @@
 #   pip install -r requirements.txt
 #
 # Notes:
+# - Qwen3.5 support currently tracks the vLLM nightly wheels.
 # - vLLM brings in the heavy CUDA / Torch dependency graph.
 # - Cluster rebuilds still need compatible NVIDIA drivers and system libraries.
 
-vllm==0.18.0
-openai==2.24.0
+--extra-index-url https://wheels.vllm.ai/nightly
+vllm
+openai==2.29.0
 python-dotenv==1.2.2
