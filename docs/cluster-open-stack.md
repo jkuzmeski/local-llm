@@ -77,6 +77,8 @@ Keep the controller path stable. Let the workers be disposable.
 
 This is the setup I would recommend first.
 
+If the controller node is only reachable through the cluster login node, use SSH port forwarding and point OpenCode at `127.0.0.1:8000` on your laptop.
+
 ### Option B. Fully cluster-resident control plane
 
 - a stable CPU/login node runs `OpenCode`
@@ -213,6 +215,8 @@ It should look like:
 ```
 
 Copy that template to your actual OpenCode config location, fill in the controller host and API key, and then `OpenCode` is using the cluster-served open model as its brain.
+
+If you prefer to keep the cluster private and drive it from your laptop, use [opencode.cluster.portforward.json.example](/mnt/d/local-llm-agent-lab/opencode.cluster.portforward.json.example) instead and tunnel the controller port back to `127.0.0.1:8000`.
 
 ### Layer 4. Let Slurm handle experiments
 

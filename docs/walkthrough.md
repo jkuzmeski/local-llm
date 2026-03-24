@@ -260,6 +260,9 @@ On cluster, you usually change:
 - context length
 - storage path for model cache
 - multi-GPU flags
+- whether OpenCode reaches the controller directly or through an SSH tunnel
+
+For the cluster-specific path layout and profiles, see [cluster/README.md](/mnt/d/local-llm-agent-lab/cluster/README.md).
 
 For your hardware:
 

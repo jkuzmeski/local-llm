@@ -217,6 +217,17 @@ Slurm is already the scheduler.
 
 Use [opencode.cluster.json.example](/mnt/d/local-llm-agent-lab/opencode.cluster.json.example) as the starting point for the remote controller config instead of reusing the laptop-local [opencode.json](/mnt/d/local-llm-agent-lab/opencode.json).
 
+If you want to run `OpenCode` on your laptop while the controller stays on the cluster, use [opencode.cluster.portforward.json.example](/mnt/d/local-llm-agent-lab/opencode.cluster.portforward.json.example) together with an SSH tunnel.
+
+Typical tunnel flow:
+
+```bash
+squeue -j <controller-job-id> -h -o "%N"
+ssh -N -L 8000:<controller-node>:8000 <login-node>
+```
+
+That lets OpenCode talk to `http://127.0.0.1:8000/v1` on your laptop while the real `vLLM` process stays on the cluster.
+
 ## Practical control loop
 
 The real loop should look like this:

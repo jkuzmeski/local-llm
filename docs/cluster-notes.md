@@ -15,6 +15,7 @@ Your target hardware changes the runtime profile, not the repo structure.
 - increase context length if the model and workload justify it
 - on dual H100, enable tensor parallelism
 - move Hugging Face cache and model weights to fast shared or node-local storage if needed
+- if you run OpenCode on your laptop, tunnel the controller port back to `127.0.0.1:8000`
 
 ## Presets in this repo
 
@@ -27,6 +28,8 @@ Use one of them like this:
 cp .env.h100x2.example .env
 ./scripts/start-vllm.sh
 ```
+
+For a cleaner multi-model setup, use the templates in [cluster/profiles/README.md](/mnt/d/local-llm-agent-lab/cluster/profiles/README.md) instead of editing one shared `.env` forever.
 
 ## Practical guidance
 

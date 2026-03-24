@@ -66,6 +66,7 @@ If you want the plain-language explanation first, start with [docs/walkthrough.m
 
 - [opencode.json](/mnt/d/local-llm-agent-lab/opencode.json): project-level OpenCode config for the local `vLLM` endpoint
 - [opencode.cluster.json.example](/mnt/d/local-llm-agent-lab/opencode.cluster.json.example): template OpenCode config for a remote cluster `vLLM` controller
+- [opencode.cluster.portforward.json.example](/mnt/d/local-llm-agent-lab/opencode.cluster.portforward.json.example): template OpenCode config for a controller reached through an SSH tunnel to `127.0.0.1:8000`
 - [requirements.txt](/mnt/d/local-llm-agent-lab/requirements.txt): pinned Python dependencies for WSL and cluster rebuilds
 - [/.env.a100.example](/mnt/d/local-llm-agent-lab/.env.a100.example): single-A100-oriented runtime preset
 - [/.env.h100x2.example](/mnt/d/local-llm-agent-lab/.env.h100x2.example): dual-H100 runtime preset with tensor parallelism
@@ -79,6 +80,9 @@ If you want the plain-language explanation first, start with [docs/walkthrough.m
 - [docs/cluster-notes.md](/mnt/d/local-llm-agent-lab/docs/cluster-notes.md): A100 and dual-H100 deployment notes
 - [docs/slurm-cluster.md](/mnt/d/local-llm-agent-lab/docs/slurm-cluster.md): native Slurm launch and submit workflow
 - [docs/cluster-open-stack.md](/mnt/d/local-llm-agent-lab/docs/cluster-open-stack.md): recommended open harness + open model + Slurm cluster architecture
+- [cluster/README.md](/mnt/d/local-llm-agent-lab/cluster/README.md): cluster-only templates, cache layout, and port-forward workflow
+- [cluster/profiles/README.md](/mnt/d/local-llm-agent-lab/cluster/profiles/README.md): ready-made cluster model profiles
+- [docs/embeddings.md](/mnt/d/local-llm-agent-lab/docs/embeddings.md): when to add a separate embedding model and why
 - [docs/glm5-future.md](/mnt/d/local-llm-agent-lab/docs/glm5-future.md): future-phase note for a possible GLM-5 controller deployment
 - [powershell/vllm.ps1](/mnt/d/local-llm-agent-lab/powershell/vllm.ps1): PowerShell wrapper that starts the local `vLLM` server through WSL
 - [powershell/opencode-local.ps1](/mnt/d/local-llm-agent-lab/powershell/opencode-local.ps1): PowerShell wrapper that launches OpenCode in WSL from the repo root
