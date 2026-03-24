@@ -79,6 +79,7 @@ If you want the plain-language explanation first, start with [docs/walkthrough.m
 - [docs/walkthrough.md](/mnt/d/local-llm-agent-lab/docs/walkthrough.md): plain-language end-to-end explanation of the repo, WSL setup, and cluster path
 - [docs/cluster-notes.md](/mnt/d/local-llm-agent-lab/docs/cluster-notes.md): A100 and dual-H100 deployment notes
 - [docs/slurm-cluster.md](/mnt/d/local-llm-agent-lab/docs/slurm-cluster.md): native Slurm launch and submit workflow
+- [docs/cluster-checklist.md](/mnt/d/local-llm-agent-lab/docs/cluster-checklist.md): copy-paste cluster bring-up checklist with placeholders for your site-specific values
 - [docs/cluster-open-stack.md](/mnt/d/local-llm-agent-lab/docs/cluster-open-stack.md): recommended open harness + open model + Slurm cluster architecture
 - [cluster/README.md](/mnt/d/local-llm-agent-lab/cluster/README.md): cluster-only templates, cache layout, and port-forward workflow
 - [cluster/profiles/README.md](/mnt/d/local-llm-agent-lab/cluster/profiles/README.md): ready-made cluster model profiles

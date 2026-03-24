@@ -84,6 +84,29 @@ VLLM_EXTRA_ARGS=--tensor-parallel-size 2
 
 Remove `--tensor-parallel-size 2` on single-GPU A100.
 
+## Cluster-specific values you must fill in yourself
+
+These values are intentionally left generic in the repo because they are
+cluster-specific:
+
+- Slurm partition names in [slurm/controller.sbatch](/mnt/d/local-llm-agent-lab/slurm/controller.sbatch) and [slurm/worker.sbatch](/mnt/d/local-llm-agent-lab/slurm/worker.sbatch)
+- GPU resource syntax like `--gres=gpu:2`
+- any site-specific `module load ...` bootstrap
+- the real `OPENAI_API_KEY`
+- the real `HF_HOME` fast-cache path
+- the login node and SSH jump path used for port forwarding
+- the actual cluster-visible repo path used in `REPO_DIR`
+
+Why these are yours to fill in:
+
+- Slurm resource names vary by site
+- module/bootstrap commands vary by site
+- cache/storage paths vary by site
+- SSH access patterns vary by site
+- credentials and hostnames are proprietary
+
+Use [docs/cluster-checklist.md](/mnt/d/local-llm-agent-lab/docs/cluster-checklist.md) as the fill-in-the-blanks bring-up sheet.
+
 ## Launch script vs submit script
 
 There are two kinds of Slurm scripts in this repo.
