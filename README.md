@@ -78,6 +78,7 @@ If you want the plain-language explanation first, start with [docs/walkthrough.m
 - [docs/cluster-notes.md](/mnt/d/local-llm-agent-lab/docs/cluster-notes.md): A100 and dual-H100 deployment notes
 - [docs/slurm-cluster.md](/mnt/d/local-llm-agent-lab/docs/slurm-cluster.md): native Slurm launch and submit workflow
 - [docs/cluster-open-stack.md](/mnt/d/local-llm-agent-lab/docs/cluster-open-stack.md): recommended open harness + open model + Slurm cluster architecture
+- [docs/glm5-future.md](/mnt/d/local-llm-agent-lab/docs/glm5-future.md): future-phase note for a possible GLM-5 controller deployment
 - [powershell/vllm.ps1](/mnt/d/local-llm-agent-lab/powershell/vllm.ps1): PowerShell wrapper that starts the local `vLLM` server through WSL
 - [powershell/opencode-local.ps1](/mnt/d/local-llm-agent-lab/powershell/opencode-local.ps1): PowerShell wrapper that launches OpenCode in WSL from the repo root
 - [powershell/install-vllm-command.ps1](/mnt/d/local-llm-agent-lab/powershell/install-vllm-command.ps1): installs a `vllm` function into your PowerShell profile

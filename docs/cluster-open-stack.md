@@ -305,3 +305,5 @@ Only after the above works:
 ## The one-sentence recommendation
 
 If you want an open version of the autoresearch pattern on your own cluster, I would run `OpenCode` against a dedicated `vLLM` server hosting `Qwen/Qwen3-Coder-30B-A3B-Instruct`, and use Slurm for the experiment workers, not as a substitute for the harness.
+
+If you eventually want to explore `zai-org/GLM-5`, see [docs/glm5-future.md](/mnt/d/local-llm-agent-lab/docs/glm5-future.md). That should be treated as a later controller-serving phase, not the first cluster controller deployment.
