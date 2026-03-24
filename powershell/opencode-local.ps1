@@ -35,4 +35,4 @@ if ($Distro) {
 }
 Write-Host ""
 
-Invoke-WslBash "export PATH=""/home/jkuzm/.opencode/bin:\$PATH"" && cd '$RepoPath' && opencode"
+Invoke-WslBash "source ~/.bashrc && cd '$RepoPath' && opencode"
