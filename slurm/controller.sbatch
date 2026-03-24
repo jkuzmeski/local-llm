@@ -3,6 +3,10 @@
 #   sbatch \
 #     --export=ALL,REPO_DIR=/path/to/local-llm-agent-lab,ENV_FILE=.env.h100x2.example \
 #     slurm/controller.sbatch
+#
+# For air-gapped compute nodes:
+# - prepare .venv before submitting
+# - pre-stage any required Hugging Face weights into HF_HOME before submitting
 
 #SBATCH --job-name=vllm-controller
 #SBATCH --output=logs/slurm/%x-%j.out
@@ -27,12 +31,19 @@ if command -v module >/dev/null 2>&1; then
   module purge || true
 fi
 
-if [[ ! -L .venv && ! -d .venv ]]; then
-  uv venv .venv --python 3.12
+cp "$ENV_FILE" .env
+
+if [[ ! -x .venv/bin/python ]]; then
+  echo "Missing .venv at $REPO_DIR/.venv" >&2
+  echo "Prepare the virtualenv before sbatch on air-gapped nodes." >&2
+  exit 1
 fi
 
-uv pip install --python .venv/bin/python -r requirements.txt
-cp "$ENV_FILE" .env
+if [[ ! -x .venv/bin/vllm ]]; then
+  echo "Missing vLLM in $REPO_DIR/.venv" >&2
+  echo "Install requirements before sbatch on air-gapped nodes." >&2
+  exit 1
+fi
 
 echo "Controller node: $(hostname)"
 echo "Slurm job id: ${SLURM_JOB_ID:-unknown}"

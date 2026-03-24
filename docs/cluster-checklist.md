@@ -64,7 +64,36 @@ Make sure the repo exists at a real cluster-visible path:
 
 This path is what `REPO_DIR` should point to.
 
-## 5. Submit the controller job
+## 5. Prepare `.venv` before `sbatch`
+
+If the controller nodes are air-gapped, prepare the virtualenv on a login node
+or any machine that can access package indexes:
+
+```bash
+uv venv .venv --python 3.12
+uv pip install --python .venv/bin/python -r requirements.txt
+```
+
+Why:
+
+- the controller Slurm job no longer installs dependencies on the compute node
+- air-gapped nodes should only consume a ready-to-run environment
+
+## 6. Pre-stage model weights into `HF_HOME`
+
+If the controller nodes cannot reach Hugging Face, populate the selected cache
+path before submission.
+
+Examples:
+
+- download on a login node into the same shared `HF_HOME`
+- rsync a prepared cache into the cluster cache path
+
+Why:
+
+- the job should not depend on internet access from the compute node
+
+## 7. Submit the controller job
 
 Helper form:
 
@@ -86,7 +115,7 @@ Record:
 
 - `CONTROLLER_JOB_ID=<job-id>`
 
-## 6. Find the controller node
+## 8. Find the controller node
 
 ```bash
 squeue -j <controller-job-id> -h -o "%N"
@@ -96,7 +125,7 @@ Record:
 
 - `CONTROLLER_NODE=<node-hostname>`
 
-## 7. Verify the controller endpoint on-cluster
+## 9. Verify the controller endpoint on-cluster
 
 From a cluster login node:
 
@@ -106,7 +135,7 @@ curl -H "Authorization: Bearer <api-key>" http://<controller-node>:8000/v1/model
 
 Do not move on until this works.
 
-## 8. Create the laptop SSH tunnel
+## 10. Create the laptop SSH tunnel
 
 From your laptop:
 
@@ -120,7 +149,7 @@ If needed, adapt for your site:
 ssh -J <jump-host> -N -L 8000:<controller-node>:8000 <login-node>
 ```
 
-## 9. Configure OpenCode for the tunnel
+## 11. Configure OpenCode for the tunnel
 
 Use:
 
@@ -136,7 +165,7 @@ Leave the tunnel endpoint as:
 http://127.0.0.1:8000/v1
 ```
 
-## 10. Start using the controller from your laptop
+## 12. Start using the controller from your laptop
 
 With the SSH tunnel active, run `OpenCode` using the port-forward config and
 verify it sees:
@@ -145,7 +174,7 @@ verify it sees:
 
 or the alias from the profile you chose.
 
-## 11. Submit a worker job
+## 13. Submit a worker job
 
 Helper form:
 
@@ -164,7 +193,7 @@ sbatch \
   slurm/worker.sbatch
 ```
 
-## 12. Watch logs and queue state
+## 14. Watch logs and queue state
 
 ```bash
 squeue -j <job-id>
@@ -183,6 +212,8 @@ Before you call it ready, confirm all of these are true:
 
 - `.env` has a real API key
 - `.env` has a real fast `HF_HOME`
+- `.venv` was prepared before `sbatch`
+- required model weights are already in `HF_HOME`
 - controller `sbatch` file has real partition/GRES values
 - worker `sbatch` file has real partition/GRES values
 - controller job is running

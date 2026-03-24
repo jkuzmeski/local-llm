@@ -84,6 +84,31 @@ VLLM_EXTRA_ARGS=--tensor-parallel-size 2
 
 Remove `--tensor-parallel-size 2` on single-GPU A100.
 
+### Step 3. Prepare the Python environment before `sbatch`
+
+If the controller nodes are air-gapped, do this on a login node or any machine
+that can access Python packages:
+
+```bash
+uv venv .venv --python 3.12
+uv pip install --python .venv/bin/python -r requirements.txt
+```
+
+The controller job no longer tries to install packages on the compute node.
+It expects `.venv` to already exist.
+
+### Step 4. Pre-stage model weights before `sbatch`
+
+If the controller nodes cannot reach Hugging Face, populate `HF_HOME` before the
+job starts.
+
+That can mean:
+
+- downloading the model on a login node into the same shared cache path
+- syncing a prepared cache directory into the cluster cache location
+
+The controller job assumes the cache path is already usable.
+
 ## Cluster-specific values you must fill in yourself
 
 These values are intentionally left generic in the repo because they are
@@ -94,6 +119,7 @@ cluster-specific:
 - any site-specific `module load ...` bootstrap
 - the real `OPENAI_API_KEY`
 - the real `HF_HOME` fast-cache path
+- whether `.venv` and model weights must be pre-staged because nodes are air-gapped
 - the login node and SSH jump path used for port forwarding
 - the actual cluster-visible repo path used in `REPO_DIR`
 
@@ -123,7 +149,7 @@ Use:
 What it does:
 
 - allocates the controller GPU resources
-- installs the repo requirements if needed
+- requires a prebuilt `.venv`
 - copies the chosen env preset into `.env`
 - starts `vLLM`
 
@@ -183,7 +209,7 @@ For a long-lived controller service, the script should:
 
 1. request stable GPU resources
 2. `cd` into the repo
-3. prepare or reuse the Python environment
+3. use a Python environment that was prepared before `sbatch`
 4. load the right `.env`
 5. start `vLLM`
 
@@ -197,7 +223,6 @@ Minimal pattern:
 #SBATCH --gres=gpu:2
 
 cd /path/to/repo
-uv pip install --python .venv/bin/python -r requirements.txt
 cp .env.h100x2.example .env
 ./scripts/start-vllm.sh
 ```
