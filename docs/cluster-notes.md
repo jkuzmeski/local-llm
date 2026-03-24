@@ -1,0 +1,43 @@
+# Cluster Notes
+
+Your target hardware changes the runtime profile, not the repo structure.
+
+## What stays the same
+
+- same [requirements.txt](/mnt/d/local-llm-agent-lab/requirements.txt)
+- same [scripts/start-vllm.sh](/mnt/d/local-llm-agent-lab/scripts/start-vllm.sh)
+- same OpenCode and Hermes wiring against the local `vLLM` OpenAI-compatible endpoint
+
+## What changes on cluster
+
+- bind to `0.0.0.0` instead of `127.0.0.1`
+- increase context length if the model and workload justify it
+- on dual H100, enable tensor parallelism
+- move Hugging Face cache and model weights to fast shared or node-local storage if needed
+
+## Presets in this repo
+
+- [/.env.a100.example](/mnt/d/local-llm-agent-lab/.env.a100.example): single-GPU cluster preset
+- [/.env.h100x2.example](/mnt/d/local-llm-agent-lab/.env.h100x2.example): dual-H100 preset with `--tensor-parallel-size 2`
+
+Use one of them like this:
+
+```bash
+cp .env.h100x2.example .env
+./scripts/start-vllm.sh
+```
+
+## Practical guidance
+
+- A100: start single-GPU first. Only widen context or model size after the endpoint is stable.
+- Dual H100: the first scaling move is usually `--tensor-parallel-size 2`, not a different codebase.
+- Keep the served model alias stable, for example `local-qwen-coder`, so OpenCode and Hermes do not need to change when you swap hardware or upstream model weights.
+
+## Deployment reminder
+
+`requirements.txt` reproduces Python packages. Cluster success still depends on:
+
+- compatible NVIDIA driver stack
+- CUDA support matching the wheel set that `vLLM` pulls in
+- scheduler or container networking
+- model cache location and permissions

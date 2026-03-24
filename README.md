@@ -22,6 +22,8 @@ This repo is scaffolded for your current environment: WSL2, Ubuntu 24.04, `uv`, 
    cp .env.example .env
    ```
 
+   For cluster bring-up later, use [/.env.a100.example](/mnt/d/local-llm-agent-lab/.env.a100.example) or [/.env.h100x2.example](/mnt/d/local-llm-agent-lab/.env.h100x2.example) instead.
+
 3. Create the Python environment and basic client deps:
    This installs from [requirements.txt](/mnt/d/local-llm-agent-lab/requirements.txt).
 
@@ -62,12 +64,15 @@ This repo is scaffolded for your current environment: WSL2, Ubuntu 24.04, `uv`, 
 
 - [opencode.json](/mnt/d/local-llm-agent-lab/opencode.json): project-level OpenCode config for the local `vLLM` endpoint
 - [requirements.txt](/mnt/d/local-llm-agent-lab/requirements.txt): pinned Python dependencies for WSL and cluster rebuilds
+- [/.env.a100.example](/mnt/d/local-llm-agent-lab/.env.a100.example): single-A100-oriented runtime preset
+- [/.env.h100x2.example](/mnt/d/local-llm-agent-lab/.env.h100x2.example): dual-H100 runtime preset with tensor parallelism
 - [scripts/check-system.sh](/mnt/d/local-llm-agent-lab/scripts/check-system.sh): validates GPU and core tools
 - [scripts/setup-python.sh](/mnt/d/local-llm-agent-lab/scripts/setup-python.sh): creates `.venv` and installs [requirements.txt](/mnt/d/local-llm-agent-lab/requirements.txt)
 - [scripts/install-vllm.sh](/mnt/d/local-llm-agent-lab/scripts/install-vllm.sh): compatibility wrapper that installs [requirements.txt](/mnt/d/local-llm-agent-lab/requirements.txt)
 - [scripts/start-vllm.sh](/mnt/d/local-llm-agent-lab/scripts/start-vllm.sh): starts the OpenAI-compatible server
 - [scripts/smoke-test.sh](/mnt/d/local-llm-agent-lab/scripts/smoke-test.sh): checks `/v1/models` and runs a sample chat request
 - [examples/test_client.py](/mnt/d/local-llm-agent-lab/examples/test_client.py): minimal OpenAI-client example pointed at local `vLLM`
+- [docs/cluster-notes.md](/mnt/d/local-llm-agent-lab/docs/cluster-notes.md): A100 and dual-H100 deployment notes
 - [docs/hermes-agent.md](/mnt/d/local-llm-agent-lab/docs/hermes-agent.md): optional Hermes Agent setup against the same endpoint
 - [docs/model-notes.md](/mnt/d/local-llm-agent-lab/docs/model-notes.md): practical model notes for this box
 
@@ -106,3 +111,5 @@ uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
 This recreates the Python side of the lab quickly. The remaining cluster-specific work is usually GPU driver compatibility, shared storage for model weights, and scheduler/container wiring.
+
+For the hardware split you mentioned, see [docs/cluster-notes.md](/mnt/d/local-llm-agent-lab/docs/cluster-notes.md).
