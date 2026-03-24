@@ -8,6 +8,8 @@ Starter repo for learning a local LLM stack on this machine:
 
 This repo is scaffolded for your current environment: WSL2, Ubuntu 24.04, `uv`, Node.js, and an RTX 4070.
 
+If you want the plain-language explanation first, start with [docs/walkthrough.md](/mnt/d/local-llm-agent-lab/docs/walkthrough.md).
+
 ## Quick start
 
 1. Check the machine:
@@ -72,6 +74,7 @@ This repo is scaffolded for your current environment: WSL2, Ubuntu 24.04, `uv`, 
 - [scripts/start-vllm.sh](/mnt/d/local-llm-agent-lab/scripts/start-vllm.sh): starts the OpenAI-compatible server
 - [scripts/smoke-test.sh](/mnt/d/local-llm-agent-lab/scripts/smoke-test.sh): checks `/v1/models` and runs a sample chat request
 - [examples/test_client.py](/mnt/d/local-llm-agent-lab/examples/test_client.py): minimal OpenAI-client example pointed at local `vLLM`
+- [docs/walkthrough.md](/mnt/d/local-llm-agent-lab/docs/walkthrough.md): plain-language end-to-end explanation of the repo, WSL setup, and cluster path
 - [docs/cluster-notes.md](/mnt/d/local-llm-agent-lab/docs/cluster-notes.md): A100 and dual-H100 deployment notes
 - [docs/hermes-agent.md](/mnt/d/local-llm-agent-lab/docs/hermes-agent.md): optional Hermes Agent setup against the same endpoint
 - [docs/model-notes.md](/mnt/d/local-llm-agent-lab/docs/model-notes.md): practical model notes for this box
