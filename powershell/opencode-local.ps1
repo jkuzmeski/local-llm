@@ -1,7 +1,8 @@
 [CmdletBinding()]
 param(
     [string]$RepoPath = "/mnt/d/local-llm-agent-lab",
-    [string]$Distro = ""
+    [string]$Distro = "",
+    [string]$OpenCodePath = "/home/jkuzm/.opencode/bin/opencode"
 )
 
 $ErrorActionPreference = "Stop"
@@ -35,4 +36,4 @@ if ($Distro) {
 }
 Write-Host ""
 
-Invoke-WslBash "source ~/.bashrc && cd '$RepoPath' && opencode"
+Invoke-WslBash "cd '$RepoPath' && '$OpenCodePath'"
