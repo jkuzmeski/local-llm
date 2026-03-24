@@ -66,3 +66,16 @@ embeddings:
 ```
 
 That keeps the agent-control plane separate from retrieval infrastructure.
+
+One straightforward `vLLM` serving pattern is:
+
+```bash
+vllm serve Qwen/Qwen3-Embedding-0.6B \
+  --task embed \
+  --host 0.0.0.0 \
+  --port 8001 \
+  --served-model-name cluster-embed \
+  --api-key replace-me
+```
+
+Then call the OpenAI-compatible embeddings endpoint on `/v1/embeddings`.
