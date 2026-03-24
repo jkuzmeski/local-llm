@@ -4,7 +4,8 @@ param()
 $ErrorActionPreference = "Stop"
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$wrapperPath = Join-Path $scriptDir "vllm.ps1"
+$vllmWrapperPath = Join-Path $scriptDir "vllm.ps1"
+$opencodeWrapperPath = Join-Path $scriptDir "opencode-local.ps1"
 $profilePath = $PROFILE.CurrentUserCurrentHost
 $profileDir = Split-Path -Parent $profilePath
 
@@ -16,8 +17,8 @@ if (-not (Test-Path $profilePath)) {
     New-Item -ItemType File -Path $profilePath -Force | Out-Null
 }
 
-$startMarker = "# >>> local-llm-agent-lab vllm >>>"
-$endMarker = "# <<< local-llm-agent-lab vllm <<<"
+$startMarker = "# >>> local-llm-agent-lab commands >>>"
+$endMarker = "# <<< local-llm-agent-lab commands <<<"
 
 $profileContent = Get-Content -Path $profilePath -Raw
 
@@ -32,7 +33,10 @@ $profileContent = [regex]::Replace(
 $block = @"
 $startMarker
 function global:vllm {
-    & '$wrapperPath' @args
+    & '$vllmWrapperPath' @args
+}
+function global:opencode-local {
+    & '$opencodeWrapperPath' @args
 }
 $endMarker
 "@
@@ -45,6 +49,7 @@ if ($profileContent) {
 
 Set-Content -Path $profilePath -Value $profileContent
 
-Write-Host "Installed vllm function into $profilePath" -ForegroundColor Green
+Write-Host "Installed vllm and opencode-local functions into $profilePath" -ForegroundColor Green
 Write-Host "Open a new PowerShell window, or run: . `"$profilePath`"" -ForegroundColor Yellow
 Write-Host "Then you can start the local model with: vllm" -ForegroundColor Yellow
+Write-Host "And launch OpenCode in WSL with: opencode-local" -ForegroundColor Yellow

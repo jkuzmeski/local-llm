@@ -79,6 +79,7 @@ If you want the plain-language explanation first, start with [docs/walkthrough.m
 - [docs/slurm-cluster.md](/mnt/d/local-llm-agent-lab/docs/slurm-cluster.md): native Slurm launch and submit workflow
 - [docs/cluster-open-stack.md](/mnt/d/local-llm-agent-lab/docs/cluster-open-stack.md): recommended open harness + open model + Slurm cluster architecture
 - [powershell/vllm.ps1](/mnt/d/local-llm-agent-lab/powershell/vllm.ps1): PowerShell wrapper that starts the local `vLLM` server through WSL
+- [powershell/opencode-local.ps1](/mnt/d/local-llm-agent-lab/powershell/opencode-local.ps1): PowerShell wrapper that launches OpenCode in WSL from the repo root
 - [powershell/install-vllm-command.ps1](/mnt/d/local-llm-agent-lab/powershell/install-vllm-command.ps1): installs a `vllm` function into your PowerShell profile
 - [docs/hermes-agent.md](/mnt/d/local-llm-agent-lab/docs/hermes-agent.md): optional Hermes Agent setup against the same endpoint
 - [docs/model-notes.md](/mnt/d/local-llm-agent-lab/docs/model-notes.md): practical model notes for this box
