@@ -13,8 +13,8 @@
         "local-qwen3.5": {
           "name": "Qwen3.5 2B via vLLM",
           "limit": {
-            "context": 8192,
-            "output": 4096
+            "context": 65536,
+            "output": 8192
           }
         }
       }

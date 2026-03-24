@@ -18,8 +18,8 @@ Your target hardware changes the runtime profile, not the repo structure.
 
 ## Presets in this repo
 
-- [/.env.a100.example](/mnt/d/local-llm-agent-lab/.env.a100.example): single-GPU cluster preset
-- [/.env.h100x2.example](/mnt/d/local-llm-agent-lab/.env.h100x2.example): dual-H100 preset with `--tensor-parallel-size 2`
+- [/.env.a100.example](/mnt/d/local-llm-agent-lab/.env.a100.example): single-A100 cluster controller preset for `Qwen/Qwen3-Coder-30B-A3B-Instruct`
+- [/.env.h100x2.example](/mnt/d/local-llm-agent-lab/.env.h100x2.example): dual-H100 controller preset with `--tensor-parallel-size 2`
 
 Use one of them like this:
 
@@ -32,7 +32,11 @@ cp .env.h100x2.example .env
 
 - A100: start single-GPU first. Only widen context or model size after the endpoint is stable.
 - Dual H100: the first scaling move is usually `--tensor-parallel-size 2`, not a different codebase.
-- Keep the served model alias stable, for example `local-qwen-coder`, so OpenCode and Hermes do not need to change when you swap hardware or upstream model weights.
+- Keep the served model alias stable within each role. For example:
+- local learning box: `local-qwen3.5`
+- cluster controller: `cluster-qwen3-coder`
+
+That lets your laptop-local and cluster-remote OpenCode configs stay separate without mixing endpoints.
 
 ## Deployment reminder
 

@@ -30,10 +30,12 @@ The actual Hugging Face model can change. The client-facing alias should not.
 
 In this repo:
 
-- upstream model might be `Qwen/Qwen2.5-Coder-1.5B-Instruct` or `Qwen/Qwen2.5-Coder-3B-Instruct`
-- served alias is `local-qwen-coder`
+- local upstream model is `Qwen/Qwen3.5-2B`
+- local served alias is `local-qwen3.5`
+- cluster controller upstream model is `Qwen/Qwen3-Coder-30B-A3B-Instruct`
+- cluster controller alias is `cluster-qwen3-coder`
 
-That means your clients target `local-qwen-coder`, and you are free to swap the real model later without rewriting every tool config.
+That means your laptop-local and cluster-remote clients can each keep one stable alias while you change the actual weights behind them.
 
 ### 3. The agent harness
 
@@ -246,7 +248,7 @@ The cluster flow is conceptually the same, but your cluster-specific control lay
 - the repo
 - [requirements.txt](/mnt/d/local-llm-agent-lab/requirements.txt)
 - [scripts/start-vllm.sh](/mnt/d/local-llm-agent-lab/scripts/start-vllm.sh)
-- the idea of serving a model alias like `local-qwen-coder`
+- the idea of serving a stable model alias like `local-qwen3.5` or `cluster-qwen3-coder`
 - the OpenCode client configuration pattern
 
 ### What changes

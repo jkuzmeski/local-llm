@@ -1,8 +1,8 @@
 # Local LLM Agent Lab
 
-Starter repo for learning a local LLM stack on this machine:
+Starter repo for learning a local LLM stack on this machine and moving the same pattern to a Slurm-backed cluster:
 
-- `vLLM` for OpenAI-compatible local serving
+- `vLLM` for OpenAI-compatible model serving
 - `OpenCode` as the default coding-agent harness
 - `Hermes Agent` as the optional second harness to compare against the same local endpoint
 
@@ -65,6 +65,7 @@ If you want the plain-language explanation first, start with [docs/walkthrough.m
 ## Repo layout
 
 - [opencode.json](/mnt/d/local-llm-agent-lab/opencode.json): project-level OpenCode config for the local `vLLM` endpoint
+- [opencode.cluster.json.example](/mnt/d/local-llm-agent-lab/opencode.cluster.json.example): template OpenCode config for a remote cluster `vLLM` controller
 - [requirements.txt](/mnt/d/local-llm-agent-lab/requirements.txt): pinned Python dependencies for WSL and cluster rebuilds
 - [/.env.a100.example](/mnt/d/local-llm-agent-lab/.env.a100.example): single-A100-oriented runtime preset
 - [/.env.h100x2.example](/mnt/d/local-llm-agent-lab/.env.h100x2.example): dual-H100 runtime preset with tensor parallelism
@@ -89,18 +90,19 @@ If you want the plain-language explanation first, start with [docs/walkthrough.m
 
 The default `.env.example` uses:
 
-- upstream model: `Qwen/Qwen2.5-Coder-3B-Instruct`
-- served alias: `local-qwen-coder`
+- upstream model: `Qwen/Qwen3.5-2B`
+- served alias: `local-qwen3.5`
 - local endpoint: `http://127.0.0.1:8000/v1`
-- tool calling flags for Qwen2.5 via the `hermes` parser
+- text-only serving for WSL
+- tool calling flags for Qwen3.5 via the `qwen3_coder` parser
 
-That gives you one stable local endpoint while still letting you swap the underlying Hugging Face model later.
+The cluster presets use `Qwen/Qwen3-Coder-30B-A3B-Instruct` with the `qwen3_xml` parser so the cluster controller path is already separated from the small local learning model.
 
 ## Notes
 
-- For first bring-up, smaller Qwen2.5 models are the safest path.
+- For first bring-up, the default local Qwen3.5 2B path is the safest path in this repo.
 - Agent harnesses are much more sensitive to tool-calling quality than plain chat apps.
-- If the default coder model is too slow or flaky, start with `Qwen/Qwen2.5-1.5B-Instruct`, confirm the full loop works, then move back up.
+- If the default local model is too slow or flaky, drop the context window before you change families again.
 
 ## Cluster rebuild
 

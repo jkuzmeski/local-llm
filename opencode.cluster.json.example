@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "cluster/cluster-qwen3-coder",
+  "provider": {
+    "cluster": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Cluster vLLM",
+      "options": {
+        "baseURL": "http://controller-hostname-or-ip:8000/v1",
+        "apiKey": "replace-me"
+      },
+      "models": {
+        "cluster-qwen3-coder": {
+          "name": "Qwen3 Coder 30B via cluster vLLM",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        }
+      }
+    }
+  }
+}

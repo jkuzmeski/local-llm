@@ -215,6 +215,8 @@ OpenCode should **not** be the scheduler.
 
 Slurm is already the scheduler.
 
+Use [opencode.cluster.json.example](/mnt/d/local-llm-agent-lab/opencode.cluster.json.example) as the starting point for the remote controller config instead of reusing the laptop-local [opencode.json](/mnt/d/local-llm-agent-lab/opencode.json).
+
 ## Practical control loop
 
 The real loop should look like this:

@@ -43,7 +43,7 @@ They run:
 - training scripts
 - evaluation scripts
 - benchmark jobs
-- one-off experiment commands launched by SkyPilot
+- one-off experiment commands launched by Slurm
 
 The controller decides what to run. The workers do the work.
 
@@ -186,9 +186,9 @@ Do not continue until this works.
 
 ### Layer 3. Point OpenCode at the cluster controller
 
-I would create a cluster-specific OpenCode config rather than reuse the laptop one unchanged.
+Use [opencode.cluster.json.example](/mnt/d/local-llm-agent-lab/opencode.cluster.json.example) as the starting point rather than reusing the laptop-local [opencode.json](/mnt/d/local-llm-agent-lab/opencode.json) unchanged.
 
-Conceptually it should look like:
+It should look like:
 
 ```json
 {
@@ -212,7 +212,7 @@ Conceptually it should look like:
 }
 ```
 
-Now `OpenCode` is using the cluster-served open model as its brain.
+Copy that template to your actual OpenCode config location, fill in the controller host and API key, and then `OpenCode` is using the cluster-served open model as its brain.
 
 ### Layer 4. Let Slurm handle experiments
 
@@ -284,7 +284,7 @@ Next:
 - connect OpenCode to that remote endpoint
 - manually launch one or two worker jobs
 
-### Phase 3. SkyPilot orchestration
+### Phase 3. Slurm orchestration
 
 Then:
 
