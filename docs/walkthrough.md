@@ -6,7 +6,7 @@ If you forget everything else, remember this:
 
 1. `vLLM` serves a local model behind an OpenAI-compatible HTTP API.
 2. OpenCode or Hermes talks to that API instead of talking directly to OpenAI.
-3. This repo exists to make that setup repeatable on your laptop now and on a GPU node later.
+3. This repo exists to make that setup repeatable on your laptop now and on a Slurm-backed GPU cluster later.
 
 ## The moving parts
 
@@ -83,6 +83,7 @@ That keeps model downloads and reads off the Windows mount.
 - [scripts/smoke-test.sh](/mnt/d/local-llm-agent-lab/scripts/smoke-test.sh): verifies `vLLM` is serving a model and can answer a chat request
 - [examples/test_client.py](/mnt/d/local-llm-agent-lab/examples/test_client.py): minimal OpenAI client pointed at local `vLLM`
 - [docs/cluster-notes.md](/mnt/d/local-llm-agent-lab/docs/cluster-notes.md): short hardware-specific notes for A100 and dual H100
+- [docs/slurm-cluster.md](/mnt/d/local-llm-agent-lab/docs/slurm-cluster.md): native Slurm launch and submit workflow
 - [docs/hermes-agent.md](/mnt/d/local-llm-agent-lab/docs/hermes-agent.md): optional Hermes setup against the same endpoint
 
 ## What happens when you run this locally
@@ -238,7 +239,7 @@ That avoids the worst cross-filesystem penalties while keeping the repo where yo
 
 ## How this maps to a cluster later
 
-The cluster flow is conceptually the same.
+The cluster flow is conceptually the same, but your cluster-specific control layer is Slurm.
 
 ### What stays the same
 
@@ -246,7 +247,7 @@ The cluster flow is conceptually the same.
 - [requirements.txt](/mnt/d/local-llm-agent-lab/requirements.txt)
 - [scripts/start-vllm.sh](/mnt/d/local-llm-agent-lab/scripts/start-vllm.sh)
 - the idea of serving a model alias like `local-qwen-coder`
-- the OpenCode or Hermes client configuration pattern
+- the OpenCode client configuration pattern
 
 ### What changes
 
@@ -308,6 +309,8 @@ If that works, then and only then:
 ```bash
 opencode
 ```
+
+For your actual cluster workflow, read [docs/slurm-cluster.md](/mnt/d/local-llm-agent-lab/docs/slurm-cluster.md).
 
 ## Common failure pattern
 

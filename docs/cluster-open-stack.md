@@ -12,7 +12,7 @@ The stack is:
 1. `OpenCode` as the agent harness
 2. `vLLM` as the model server
 3. `Qwen/Qwen3-Coder-30B-A3B-Instruct` as the controller model
-4. `SkyPilot` as the cluster job launcher for experiments
+4. `Slurm` as the cluster job launcher for experiments
 
 ## The big idea
 
@@ -73,7 +73,7 @@ Keep the controller path stable. Let the workers be disposable.
 
 - your laptop or a login node runs `OpenCode`
 - one dedicated cluster GPU node runs `vLLM` serving the controller model
-- SkyPilot launches separate worker jobs on other GPU nodes
+- Slurm launches separate worker jobs on other GPU nodes
 
 This is the setup I would recommend first.
 
@@ -81,7 +81,7 @@ This is the setup I would recommend first.
 
 - a stable CPU/login node runs `OpenCode`
 - one dedicated GPU node runs `vLLM`
-- SkyPilot launches experiment workers
+- Slurm launches experiment workers
 
 This is good if you do not want the harness tied to your laptop session.
 
@@ -214,11 +214,11 @@ Conceptually it should look like:
 
 Now `OpenCode` is using the cluster-served open model as its brain.
 
-### Layer 4. Let SkyPilot handle experiments
+### Layer 4. Let Slurm handle experiments
 
-SkyPilot should not replace `OpenCode`.
+Slurm should not replace `OpenCode`.
 
-SkyPilot should do one job:
+Slurm should do one job:
 
 - launch and manage experiment workers
 
@@ -229,14 +229,14 @@ The harness decides:
 - what jobs to launch
 - how to interpret results
 
-SkyPilot handles:
+Slurm handles:
 
-- provisioning
 - job submission
 - logs
-- teardown
+- queueing
+- node placement
 
-That is exactly the division of labor shown in the SkyPilot autoresearch example.
+That is the cleanest fit for a cluster you already own.
 
 ## The mental model
 
@@ -246,8 +246,8 @@ Think of the setup like this:
 OpenCode
   -> talks to cluster vLLM control model
   -> decides what experiment to run
-  -> calls SkyPilot
-  -> SkyPilot launches worker job
+  -> calls Slurm
+  -> Slurm launches worker job
   -> worker produces logs/results
   -> OpenCode reads logs and plans next run
 ```
@@ -288,8 +288,8 @@ Next:
 
 Then:
 
-- give OpenCode a SkyPilot task file
-- have it launch jobs and inspect logs
+- give OpenCode Slurm job templates
+- have it submit jobs and inspect logs
 - keep the controller server fixed while workers churn
 
 ### Phase 4. Real research loop
@@ -304,4 +304,4 @@ Only after the above works:
 
 ## The one-sentence recommendation
 
-If you want an open version of the SkyPilot autoresearch pattern, I would run `OpenCode` against a dedicated `vLLM` server hosting `Qwen/Qwen3-Coder-30B-A3B-Instruct`, and use SkyPilot only for the experiment workers, not as a substitute for the harness.
+If you want an open version of the autoresearch pattern on your own cluster, I would run `OpenCode` against a dedicated `vLLM` server hosting `Qwen/Qwen3-Coder-30B-A3B-Instruct`, and use Slurm for the experiment workers, not as a substitute for the harness.

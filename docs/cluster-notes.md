@@ -6,7 +6,8 @@ Your target hardware changes the runtime profile, not the repo structure.
 
 - same [requirements.txt](/mnt/d/local-llm-agent-lab/requirements.txt)
 - same [scripts/start-vllm.sh](/mnt/d/local-llm-agent-lab/scripts/start-vllm.sh)
-- same OpenCode and Hermes wiring against the local `vLLM` OpenAI-compatible endpoint
+- same OpenCode wiring against the `vLLM` OpenAI-compatible endpoint
+- same native Slurm scheduling for worker jobs
 
 ## What changes on cluster
 
@@ -39,5 +40,5 @@ cp .env.h100x2.example .env
 
 - compatible NVIDIA driver stack
 - CUDA support matching the wheel set that `vLLM` pulls in
-- scheduler or container networking
+- Slurm partition and GRES configuration
 - model cache location and permissions
